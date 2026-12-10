@@ -1,0 +1,154 @@
+{
+ "kochi": {
+  "name": "Kochi",
+  "code": "COK",
+  "lat": 10.15,
+  "lon": 76.4,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "bangalore": {
+  "name": "Bangalore",
+  "code": "BLR",
+  "lat": 13.2,
+  "lon": 77.71,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "bengaluru": {
+  "name": "Bangalore",
+  "code": "BLR",
+  "lat": 13.2,
+  "lon": 77.71,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "mumbai": {
+  "name": "Mumbai",
+  "code": "BOM",
+  "lat": 19.09,
+  "lon": 72.87,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "delhi": {
+  "name": "Delhi",
+  "code": "DEL",
+  "lat": 28.56,
+  "lon": 77.1,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "new delhi": {
+  "name": "Delhi",
+  "code": "DEL",
+  "lat": 28.56,
+  "lon": 77.1,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "chennai": {
+  "name": "Chennai",
+  "code": "MAA",
+  "lat": 12.99,
+  "lon": 80.17,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "trivandrum": {
+  "name": "Trivandrum",
+  "code": "TRV",
+  "lat": 8.48,
+  "lon": 76.92,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "dubai": {
+  "name": "Dubai",
+  "code": "DXB",
+  "lat": 25.25,
+  "lon": 55.36,
+  "tz": "Asia/Dubai",
+  "country": "United Arab Emirates"
+ },
+ "singapore": {
+  "name": "Singapore",
+  "code": "SIN",
+  "lat": 1.36,
+  "lon": 103.99,
+  "tz": "Asia/Singapore",
+  "country": "Singapore"
+ },
+ "london": {
+  "name": "London",
+  "code": "LHR",
+  "lat": 51.47,
+  "lon": -0.45,
+  "tz": "Europe/London",
+  "country": "United Kingdom"
+ },
+ "paris": {
+  "name": "Paris",
+  "code": "CDG",
+  "lat": 49.01,
+  "lon": 2.55,
+  "tz": "Europe/Paris",
+  "country": "France"
+ },
+ "berlin": {
+  "name": "Berlin",
+  "code": "BER",
+  "lat": 52.37,
+  "lon": 13.5,
+  "tz": "Europe/Berlin",
+  "country": "Germany"
+ },
+ "amsterdam": {
+  "name": "Amsterdam",
+  "code": "AMS",
+  "lat": 52.31,
+  "lon": 4.76,
+  "tz": "Europe/Amsterdam",
+  "country": "Netherlands"
+ },
+ "new york": {
+  "name": "New York",
+  "code": "JFK",
+  "lat": 40.64,
+  "lon": -73.78,
+  "tz": "America/New_York",
+  "country": "United States"
+ },
+ "san francisco": {
+  "name": "San Francisco",
+  "code": "SFO",
+  "lat": 37.62,
+  "lon": -122.38,
+  "tz": "America/Los_Angeles",
+  "country": "United States"
+ },
+ "tokyo": {
+  "name": "Tokyo",
+  "code": "HND",
+  "lat": 35.55,
+  "lon": 139.78,
+  "tz": "Asia/Tokyo",
+  "country": "Japan"
+ },
+ "pune": {
+  "name": "Pune",
+  "code": "PNQ",
+  "lat": 18.58,
+  "lon": 73.92,
+  "tz": "Asia/Kolkata",
+  "country": "India"
+ },
+ "austin": {
+  "name": "Austin",
+  "code": "AUS",
+  "lat": 30.19,
+  "lon": -97.67,
+  "tz": "America/Chicago",
+  "country": "United States"
+ }
+}

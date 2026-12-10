@@ -1,0 +1,28 @@
+# KB-ATL-002: Timestamps appear shifted in Atlas BI
+
+| Field | Value |
+|---|---|
+| Article ID | KB-ATL-002 |
+| Product | Atlas BI |
+| Applies to | Versions 4.0 and later |
+| Author | Maria Miller |
+| Last reviewed | 21 Aug 2026 |
+| Audience | Customers and Support Engineers |
+
+
+## Symptoms
+Data points or events appear several hours off from the actual time.
+
+## Likely causes
+1. The device sends local time without a timezone offset
+2. The user profile timezone differs from the site timezone
+3. Daylight-saving transitions in the source system
+
+## Resolution
+1. Configure devices to send timestamps in UTC (ISO 8601 with 'Z').
+2. Set the site timezone under Sites > Settings.
+3. Ask users to check Profile > Preferences > Timezone.
+4. For historical data, use the 'Re-index time' tool (Admin only).
+
+## Escalation
+If the steps above do not resolve the issue, open a ticket at support@veltrix.io with the tenant ID, affected device/user IDs, timestamps (UTC) and screenshots. Enterprise customers can call the 24x7 hotline for Priority 1 issues.

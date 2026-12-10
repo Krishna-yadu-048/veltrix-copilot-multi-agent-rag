@@ -8,14 +8,11 @@ secrets/
 *client_secret*.json
 google_token.json
 
-# Generated while running: drafts, SerpAPI cache and usage counter
-data
-data/
-data/cache/
-data/serpapi_usage.json
-data/outbox/
-data/ui_settings.json
-data/*.lock
+# Generated while running: drafts, SerpAPI cache and usage counter, UI settings.
+# The documents (data/docs) and the city list (mcp_servers/data) ARE part of the repo.
+/data/*
+!/data/docs/
+/data/docs/uploads/
 
 # Python
 __pycache__/
@@ -35,6 +32,4 @@ logs/
 .DS_Store
 Thumbs.db
 
-
-data/docs/uploads/
 .streamlit/secrets.toml
