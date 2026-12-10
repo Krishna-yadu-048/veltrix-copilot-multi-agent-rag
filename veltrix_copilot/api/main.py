@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.responses import JSONResponse
 
 from veltrix_copilot.agents import travel_agent
-from veltrix_copilot.api import chat_store
+from veltrix_copilot.api import auth, chat_store
 from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
 from veltrix_copilot.core.schemas import ChatRequest, ChatResponse, ResetRequest, Source, TripApply, TripChange
@@ -62,6 +62,7 @@ async def _init_schema():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    auth.expected()                          # create data/api_token on first start, so the web app can read it
     STATE["graph"] = build_graph()
     try:
         await _init_schema()
@@ -72,6 +73,16 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Veltrix Copilot", version="1.3.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def require_token(request: Request, call_next):
+    """Every request that changes something needs the local API token (see api/auth.py)."""
+    if request.method not in auth.SAFE_METHODS and not auth.check(request.headers.get(auth.HEADER)):
+        return JSONResponse({"detail": f"Missing or wrong API token. Send the {auth.HEADER} header with the "
+                                       "contents of data/api_token (the web app does this for you)."},
+                            status_code=401)
+    return await call_next(request)
 
 
 def _error(status: int, message: str):
