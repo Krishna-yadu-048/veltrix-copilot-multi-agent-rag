@@ -26,7 +26,7 @@ A fully fictional company knowledge base for practising Retrieval-Augmented Gene
 
 
 ## Evaluation set
-`_eval/qa.jsonl` contains **488 question/answer pairs** with the source file(s) for each, so you can measure retrieval hit-rate and answer accuracy.
+`evals/veltrix_qa.jsonl` contains **488 question/answer pairs** with the source file(s) for each, so you can measure retrieval hit-rate and answer accuracy.
 
 | Question type | Count |
 |---|---|
