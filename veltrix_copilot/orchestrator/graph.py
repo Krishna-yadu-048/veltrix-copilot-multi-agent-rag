@@ -89,8 +89,8 @@ def make_agent_node(name: str):
             res = await AGENTS[name](message, state)
         except llm.LLMUnavailable as e:
             log.error("%s agent: LLM unavailable: %s", name, e)
-            res = AgentResult(text="The local language model isn't responding. Check that Ollama is running "
-                                   "(`ollama ps`) and the model is pulled.")
+            res = AgentResult(text=f"The language model isn't available: {e} "
+                                   "Check the Status page, where you can also switch to another model.")
         except ToolUnavailable as e:
             log.error("%s agent: tool unavailable: %s", name, e)
             res = AgentResult(text=f"The {name} tool server isn't running. Start everything with `uv run scripts/dev.py`.")
