@@ -19,9 +19,17 @@ from fastapi.responses import JSONResponse
 
 from veltrix_copilot.agents import travel_agent
 from veltrix_copilot.api import auth, chat_store
-from veltrix_copilot.core import llm
+from veltrix_copilot.core import llm, providers
 from veltrix_copilot.core.config import settings
-from veltrix_copilot.core.schemas import ChatRequest, ChatResponse, ResetRequest, Source, TripApply, TripChange
+from veltrix_copilot.core.schemas import (
+    ChatRequest,
+    ChatResponse,
+    LlmChoice,
+    ResetRequest,
+    Source,
+    TripApply,
+    TripChange,
+)
 from veltrix_copilot.knowledge import db, doc_versions
 from veltrix_copilot.knowledge import ingest as ingest_mod
 from veltrix_copilot.knowledge.loaders import SUPPORTED
@@ -68,7 +76,7 @@ async def lifespan(app: FastAPI):
         await _init_schema()
     except HTTPException:
         log.warning("Could not create the chat tables yet (database down?)")
-    log.info("Graph ready. Chat model=%s, embed model=%s", settings.chat_model, settings.embed_model)
+    log.info("Graph ready. Chat: %s · %s, embeddings: %s", *llm.active(), settings.embed_model)
     yield
 
 
@@ -125,6 +133,7 @@ async def delete_session(session_id: str = SESSION_ID) -> dict:
 @app.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest) -> ChatResponse:
     t0 = time.perf_counter()
+    provider, model = llm.active()                                     # recorded with the answer
     if not await store(chat_store.session_exists, req.session_id):
         raise HTTPException(404, "Unknown chat. Start a new one with POST /session.")
     memory = await store(chat_store.get_memory, req.session_id)        # from the DB: survives restarts
@@ -141,7 +150,8 @@ async def chat(req: ChatRequest) -> ChatResponse:
     agents_run = list(state.get("results") or {})
     response = ChatResponse(answer=state.get("final_answer", ""), sources=[Source(**s) for s in state.get("sources") or []],
                             actions=state.get("actions") or [], plan=agents_run, timings=timings,
-                            ask="yes_no" if ((state.get("memory") or {}).get("pending") or {}).get("kind") == "confirm" else None)
+                            ask="yes_no" if ((state.get("memory") or {}).get("pending") or {}).get("kind") == "confirm" else None,
+                            model=f"{providers.get(provider).info.label} · {model}")
     await store(chat_store.save_turn, req.session_id, message, response.answer,
                 response.model_dump(exclude={"answer"}), state.get("memory") or {})
     log.info("session=%s… agents=%s timings=%s", req.session_id[:6], agents_run, timings)   # never message text
@@ -160,6 +170,7 @@ async def health() -> dict:
             msg = "No documents ingested yet. Run: uv run -m veltrix_copilot.knowledge.ingest"
         out["database"] = {"ok": False, "error": msg}
     out["ollama"] = await asyncio.to_thread(llm.status)
+    out["llm"] = await asyncio.to_thread(_llm_health)
     for server in ("travel", "email", "calendar"):
         try:
             out[f"mcp_{server}"] = {"ok": True, "tools": await list_tools(server)}
@@ -172,16 +183,30 @@ async def health() -> dict:
     return out
 
 
+def _llm_health() -> dict:
+    """The provider answering chats: is it ready? (Ollama's own models are checked under "ollama".)"""
+    name, model = llm.active()
+    p = providers.get(name)
+    reason = p.unavailable_reason()
+    return {"ok": reason is None, "provider": name, "label": p.info.label, "model": model, "cloud": p.info.cloud,
+            **({"error": reason} if reason else {})}
+
+
 @app.get("/system")
 async def system() -> dict:
-    """Everything the Status page shows. No passwords, tokens or API keys."""
+    """Everything the Status page shows. No passwords, tokens or API keys (only whether a key is set)."""
     s = settings
+    name, model, source = providers.active()
     return {
         "api": {"url": s.api_url, "version": app.version, "python": platform.python_version(),
                 "request_timeout_s": s.request_timeout_seconds},
         "model": {"chat_model": s.chat_model, "embed_model": s.embed_model, "embed_dim": s.embed_dim,
                   "context_tokens": s.num_ctx, "embeddings_on_cpu": s.embed_on_cpu,
                   "thinking_disabled": s.disable_thinking, "ollama_url": s.ollama_url, "keep_alive": s.keep_alive},
+        "llm": {"provider": name, "label": providers.get(name).info.label, "model": model, "chosen_on": source,
+                "cloud": providers.get(name).info.cloud,
+                "keys_set": {"openai": s.openai_api_key is not None, "groq": s.groq_api_key is not None},
+                "cloud_timeout_s": s.cloud_timeout_seconds, "cloud_retries": s.cloud_max_retries},
         "rag": {"top_k": s.rag_top_k, "relevance_gate": s.rag_max_distance, "chunk_size": s.chunk_size,
                 "chunk_overlap": s.chunk_overlap, "max_context_chars": s.rag_max_context_chars},
         "agents": {"llm_followups": s.use_llm_followups},
@@ -189,6 +214,31 @@ async def system() -> dict:
         "services": {"database": re.sub(r"//([^:/@]+):[^@]*@", r"//\1:***@", s.database_url),
                      "travel": s.mcp_travel_url, "email": s.mcp_email_url, "calendar": s.mcp_calendar_url},
     }
+
+
+@app.get("/settings/llm")
+async def llm_settings() -> dict:
+    """The provider and model answering now, the .env default, and what can be chosen."""
+    return await asyncio.to_thread(providers.overview)
+
+
+@app.put("/settings/llm")
+async def choose_llm(choice: LlmChoice) -> dict:
+    """Switch provider and model (from the allowlists only). Takes effect on the next message."""
+    try:
+        await asyncio.to_thread(providers.choose, choice.provider, choice.model)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    log.info("LLM switched to %s · %s", choice.provider, choice.model)
+    return await asyncio.to_thread(providers.overview)
+
+
+@app.delete("/settings/llm")
+async def reset_llm() -> dict:
+    """Go back to the provider and model set in .env."""
+    await asyncio.to_thread(providers.reset)
+    log.info("LLM back to the .env default: %s · %s", *providers.default())
+    return await asyncio.to_thread(providers.overview)
 
 
 async def _delete_all(server: str, list_tool: str, list_args: dict, delete_tool: str, id_key: str) -> int:
