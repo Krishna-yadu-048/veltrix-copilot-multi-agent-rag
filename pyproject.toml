@@ -35,6 +35,7 @@ dependencies = [
     "google-auth-httplib2==0.4.4",
     # Time zones on Windows (zoneinfo needs this database there)
     "tzdata==2026.6",
+    "openai==3.66.0",
 ]
 
 [dependency-groups]
