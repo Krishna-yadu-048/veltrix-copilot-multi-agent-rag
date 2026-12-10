@@ -1,6 +1,8 @@
 """Pydantic models: what the LLM must return (structured output) and what the API speaks."""
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -61,6 +63,13 @@ class ChatResponse(BaseModel):
     plan: list[str] = []
     timings: dict[str, float] = {}
     ask: str | None = None      # "yes_no" when the answer ends with a yes/no question (the app shows buttons)
+    model: str | None = None    # which model answered, e.g. "Groq · openai/gpt-oss-120b"
+
+
+class LlmChoice(BaseModel):
+    """What the Status page sends to switch models. Never a URL or a key: only names from the allowlists."""
+    provider: Literal["ollama", "openai", "groq"]
+    model: str = Field(..., min_length=1, max_length=100, pattern=r"^[A-Za-z0-9._:/-]+$")
 
 
 class TripPicks(BaseModel):
