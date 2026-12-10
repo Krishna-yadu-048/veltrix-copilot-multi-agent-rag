@@ -38,7 +38,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest==9.1.1"]   # installed by `uv sync` by default; `uv sync --no-dev` skips it
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.6",
+]   # installed by `uv sync` by default; `uv sync --no-dev` skips it
 
 [tool.uv]
 package = false           # an app run from this folder, not a library to install
@@ -48,3 +51,12 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# E501: long lines are a formatter's job; the rest are style choices this codebase makes on purpose.
+ignore = ["E501", "E731", "B904", "B905", "UP042", "UP047"]

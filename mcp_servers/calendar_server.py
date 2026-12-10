@@ -4,7 +4,7 @@ Only events the assistant created are listed or deleted; the clash check reads j
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -106,8 +106,8 @@ def find_conflicts(start_utc: str, end_utc: str) -> list[dict]:
         start_utc: window start, UTC, YYYY-MM-DDTHH:MM
         end_utc: window end, UTC, YYYY-MM-DDTHH:MM
     """
-    a = _parse(start_utc, "start_utc").replace(tzinfo=timezone.utc)
-    b = _parse(end_utc, "end_utc").replace(tzinfo=timezone.utc)
+    a = _parse(start_utc, "start_utc").replace(tzinfo=UTC)
+    b = _parse(end_utc, "end_utc").replace(tzinfo=UTC)
     if b <= a:
         raise ValueError("end_utc must be after start_utc")
     return _google_call("find_conflicts", a, b)

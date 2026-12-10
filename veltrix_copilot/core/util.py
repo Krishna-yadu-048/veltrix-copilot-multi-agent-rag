@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")            # split into sentences / lines
@@ -21,4 +21,4 @@ def duration(minutes: float) -> str:
 
 def to_utc(local: str, tz: str) -> datetime:
     """A local 'YYYY-MM-DDTHH:MM' in time zone `tz` (UTC if empty) as a UTC datetime."""
-    return datetime.fromisoformat(local).replace(tzinfo=ZoneInfo(tz) if tz else timezone.utc).astimezone(timezone.utc)
+    return datetime.fromisoformat(local).replace(tzinfo=ZoneInfo(tz) if tz else UTC).astimezone(UTC)

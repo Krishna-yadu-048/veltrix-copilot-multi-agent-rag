@@ -3,19 +3,19 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Awaitable, Callable
+from collections.abc import Awaitable, Callable
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from veltrix_copilot.core import llm
 from veltrix_copilot.agents import calendar_agent, email_agent, rag_agent, travel_agent, trips_agent
-from veltrix_copilot.agents.plans import choice_reply, option_reply
 from veltrix_copilot.agents.base import AgentResult
-from veltrix_copilot.tools.mcp_client import ToolUnavailable
+from veltrix_copilot.agents.plans import choice_reply, option_reply
+from veltrix_copilot.core import llm
 from veltrix_copilot.orchestrator.router import confirmation_reply, route
 from veltrix_copilot.orchestrator.state import AssistantState
+from veltrix_copilot.tools.mcp_client import ToolUnavailable
 
 log = logging.getLogger(__name__)
 

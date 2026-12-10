@@ -5,11 +5,11 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
-from veltrix_copilot.travel import travel_rules, trip_service, trips
 from veltrix_copilot.agents import calendar_agent, email_agent, plans, travel_agent
 from veltrix_copilot.agents.base import AgentResult
 from veltrix_copilot.core.dates import MONTHS, fmt_day
 from veltrix_copilot.tools.mcp_client import ToolError, call_tool
+from veltrix_copilot.travel import travel_rules, trip_service, trips
 
 CANCEL_RE = re.compile(r"\bcancel\b", re.I)
 COMPARE_RE = re.compile(r"\b(other|alternative|different|more|cheaper|faster|shorter|compare)\b[^.?!]{0,25}"

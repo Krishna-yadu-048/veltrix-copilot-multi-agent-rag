@@ -3,14 +3,14 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 
-from veltrix_copilot.core import llm
-from veltrix_copilot.travel import trips
 from veltrix_copilot.agents import plans
 from veltrix_copilot.agents.base import AgentResult
+from veltrix_copilot.core import llm
 from veltrix_copilot.core.dates import find_time, has_date_hint, parse_time, resolve_start_date
-from veltrix_copilot.tools.mcp_client import ToolError, call_tool
 from veltrix_copilot.core.schemas import EventRequest
 from veltrix_copilot.core.util import to_utc
+from veltrix_copilot.tools.mcp_client import ToolError, call_tool
+from veltrix_copilot.travel import trips
 
 EVENT_PROMPT = """Extract one calendar event from the user's request as JSON. Today is {today}.
 title = short event title. date = YYYY-MM-DD if stated. start_time = HH:MM (24h) if stated."""

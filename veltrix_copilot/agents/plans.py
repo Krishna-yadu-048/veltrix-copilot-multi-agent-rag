@@ -8,12 +8,12 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
 
-from veltrix_copilot.core import llm
-from veltrix_copilot.travel import trips
 from veltrix_copilot.agents.base import AgentResult
+from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
 from veltrix_copilot.core.dates import MONTHS, fmt_day, has_date_hint
 from veltrix_copilot.core.schemas import FollowUpDecision
+from veltrix_copilot.travel import trips
 
 log = logging.getLogger(__name__)
 

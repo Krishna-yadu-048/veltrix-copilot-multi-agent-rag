@@ -7,12 +7,12 @@ import logging
 import re
 from pathlib import PurePosixPath
 
-from veltrix_copilot.knowledge import db, doc_versions, lookup
-from veltrix_copilot.core import llm
 from veltrix_copilot.agents.base import AgentResult
+from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
 from veltrix_copilot.core.schemas import RagAnswer
 from veltrix_copilot.core.util import SENTENCES, clean_line
+from veltrix_copilot.knowledge import db, doc_versions, lookup
 
 log = logging.getLogger(__name__)
 

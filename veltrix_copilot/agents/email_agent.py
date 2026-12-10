@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import re
 
-from veltrix_copilot.core import llm
-from veltrix_copilot.travel import policy_checks, travel_rules, trips
 from veltrix_copilot.agents import plans
 from veltrix_copilot.agents.base import AgentResult
 from veltrix_copilot.agents.travel_agent import plan_summary_text
+from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
-from veltrix_copilot.tools.mcp_client import ToolError, call_tool
 from veltrix_copilot.core.schemas import EmailDraft
+from veltrix_copilot.tools.mcp_client import ToolError, call_tool
+from veltrix_copilot.travel import policy_checks, travel_rules, trips
 
 EMAIL_ADDR_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 _MONEY_LINE = re.compile(r"[$€£₹]")
