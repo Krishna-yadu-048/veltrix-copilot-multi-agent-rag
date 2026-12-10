@@ -11,8 +11,10 @@ and it answers from those documents, with the exact passages it used. You can al
 trip. It finds real flights and hotels, checks them against the company travel policy, and asks before saving
 anything. Once a trip is saved, it can draft an email to your manager or add the trip to your Google Calendar.
 
-Everything runs on your own machine, and the whole thing fits on a modest GPU. There's no cloud LLM: the only
-outside services are the flight search and, if you want it, Google Calendar.
+Everything runs on your own machine by default, and the whole thing fits on a modest GPU. The language model is
+local unless you choose otherwise: you can switch to OpenAI or Groq from the Status page (see
+[Choosing a model](#choosing-a-model)). The other outside services are the flight search and, if you want it,
+Google Calendar.
 
 ![The Veltrix Copilot home page in dark mode: suggested questions and trips in the middle, the workspace panel with the latest trip, draft and event on the right](images/Veltrix-UI.png)
 
@@ -32,7 +34,8 @@ Under the hood it's a small multi-agent system:
 - **LangGraph** runs them in order and merges their answers into a single reply.
 - **Three MCP tool servers** are the only way the agents touch the outside world: flight and hotel search (via
   SerpAPI), email drafts (saved, never sent) and Google Calendar.
-- **Ollama** runs the language model (`qwen3:4b`) and the embedding model (`nomic-embed-text`) locally.
+- **Ollama** runs the language model (`qwen3:4b`) and the embedding model (`nomic-embed-text`) locally. OpenAI
+  and Groq can answer instead; switch between them while the app runs.
 - **Postgres + pgvector** stores the document passages, your chats and your trips.
 - **FastAPI** is the backend; **Streamlit** is the web app.
 
@@ -112,8 +115,8 @@ The top bar has six pages:
 - **Knowledge**: all the documents, by folder. Search them, upload new ones (PDF, Word, Markdown or text) or
   remove them.
 - **Outbox**: the email drafts. Nothing is ever sent; copy a draft into your mail app when you're happy with it.
-- **Status**: what's running and what isn't (the icon in the top bar turns red if something's down), the
-  light/dark theme switch, and a reset button. Until you pick a theme, it follows your computer's setting.
+- **Status**: what's running and what isn't (the icon in the top bar turns red if something's down), which
+  model answers (the **Model** tab), the light/dark theme switch, and a reset button. Until you pick a theme, it follows your computer's setting.
 
 ---
 
@@ -204,6 +207,44 @@ nothing is ever booked.
 
 ---
 
+## Choosing a model
+
+Ollama answers by default, and nothing leaves your machine. You can switch to **OpenAI** or **Groq** at any time:
+
+1. Add your key to `.env`: `OPENAI_API_KEY=...` and/or `GROQ_API_KEY=...`, then restart `uv run scripts/dev.py`.
+2. Open **Status → Model**, pick the provider and model, and click **Use this model**. The next message uses it,
+   and every answer shows which model wrote it. **Back to the .env default** undoes the switch.
+
+To make a cloud provider the default instead, set `LLM_PROVIDER=groq` (or `openai`) in `.env`.
+
+| Provider | Models you can pick (from `.env`) | What leaves your machine |
+|---|---|---|
+| Ollama (default) | any chat model you've pulled with `ollama pull` | nothing |
+| Groq | `GROQ_MODELS`, default `openai/gpt-oss-120b,openai/gpt-oss-20b` | your questions and the matching passages |
+| OpenAI | `OPENAI_MODELS`, default `gpt-5.4-mini,gpt-5.4-nano` | your questions and the matching passages |
+
+Providers retire models regularly. If a model stops working, the app says so; update the list in `.env` from
+[OpenAI's model page](https://platform.openai.com/docs/models) or [Groq's](https://console.groq.com/docs/models).
+
+The documents and their embeddings always stay local: search runs on Ollama and Postgres whichever model answers.
+
+**How keys are kept safe:**
+
+- Keys are read from `.env` only (git-ignored). They're never shown in the app, returned by the API or written to
+  a log, and the app has no field where a key can be typed.
+- Each provider's address is fixed in the code, so a key can only be sent to that provider.
+- Only models on the lists above can be chosen; the API refuses anything else, including URLs.
+- Every request that changes something needs a local API token that only programs on your computer can read
+  (`data/api_token`, created on first start). The web app sends it for you. To call the API yourself:
+
+  ```powershell
+  $token = Get-Content data/api_token
+  Invoke-RestMethod -Method Put http://127.0.0.1:8000/settings/llm -Headers @{"X-Veltrix-Token" = $token} `
+    -ContentType "application/json" -Body '{"provider": "groq", "model": "openai/gpt-oss-20b"}'
+  ```
+
+---
+
 ## Google Calendar
 
 This part takes about ten minutes, and you only do it once.
@@ -266,7 +307,7 @@ The tests don't need Ollama, the internet or Google, so they run anywhere in a c
 ## Roadmap
 
 - [x] **Fresh clones run out of the box:** the document corpus is in the repo, plus lint and tests on GitHub Actions
-- [ ] **Switchable LLM providers:** Ollama (default), OpenAI or Groq, chosen in `.env` or from the Status page
+- [x] **Switchable LLM providers:** Ollama (default), OpenAI or Groq, chosen in `.env` or from the Status page
 - [ ] **Retrieval metrics:** Recall@k, MRR and nDCG@k on the 488-question eval set, with a recorded baseline
 - [ ] **Hybrid search and reranking:** keyword + vector search fused with RRF, reranked by `bge-reranker-v2-m3`, with an ablation table
 - [ ] **Answer quality with an LLM judge:** correctness, faithfulness and refusal accuracy, checked against hand-labelled answers
