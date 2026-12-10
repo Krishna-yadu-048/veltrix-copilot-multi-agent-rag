@@ -254,7 +254,7 @@ ui/              the Streamlit app: app.py, one file per page in views/, shared 
 data/docs/       the 650 Veltrix documents
 evals/           the 488 test questions
 scripts/         dev.py (starts everything), google_auth.py, eval_retrieval.py
-screenshots/     images used in this README
+images/          images used in this README
 tests/           run them with: uv run pytest
 ```
 
