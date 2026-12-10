@@ -6,18 +6,32 @@ from datetime import datetime
 
 import httpx
 
+from veltrix_copilot.api import auth
 from veltrix_copilot.core.config import settings
 
 API_URL = os.environ.get("API_URL", settings.api_url)
 # A multi-agent request on a 4 GB GPU can take a minute or more: never use httpx's 5 s default.
 TIMEOUT = httpx.Timeout(settings.request_timeout_seconds + 10, connect=5)
+_token: str | None = None
+
+
+def _headers(reload: bool = False) -> dict:
+    """The local API token from data/api_token (created by the API on its first start)."""
+    global _token
+    if _token is None or reload:
+        _token = auth.read()
+    return {auth.HEADER: _token} if _token else {}
 
 
 def api(method: str, path: str, body: dict | None = None, params: dict | None = None,
         content: bytes | None = None) -> tuple[object | None, str | None]:
     """Call the API; returns (data, None) or (None, the API's error message)."""
     try:
-        r = httpx.request(method, f"{API_URL}{path}", json=body, params=params, content=content, timeout=TIMEOUT)
+        r = httpx.request(method, f"{API_URL}{path}", json=body, params=params, content=content, timeout=TIMEOUT,
+                          headers=_headers())
+        if r.status_code == 401:             # the API made a new token since we read it: read it again, once
+            r = httpx.request(method, f"{API_URL}{path}", json=body, params=params, content=content,
+                              timeout=TIMEOUT, headers=_headers(reload=True))
     except httpx.TimeoutException:
         return None, "The request timed out. Check `ollama ps` to see if the model spilled to CPU."
     except httpx.HTTPError as e:
