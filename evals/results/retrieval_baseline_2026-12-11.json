@@ -1,0 +1,4034 @@
+{
+ "kind": "retrieval",
+ "config": "baseline",
+ "created": "2026-12-11T01:14:12",
+ "commit": "bebcced",
+ "settings": {
+  "embed_model": "nomic-embed-text",
+  "embed_dim": 768,
+  "chunk_size": 900,
+  "chunk_overlap": 120,
+  "rag_top_k": 4,
+  "rag_max_distance": 0.55,
+  "candidates": 40,
+  "ks": [
+   1,
+   3,
+   5,
+   10
+  ],
+  "limit": null
+ },
+ "questions": 488,
+ "seconds": 142.5,
+ "metrics": {
+  "all": {
+   "n": 486,
+   "hit@1": 0.8436213991769548,
+   "recall@1": 0.8107681755829904,
+   "ndcg@1": 0.8436213991769548,
+   "hit@3": 0.9176954732510288,
+   "recall@3": 0.8959533607681756,
+   "ndcg@3": 0.8728699392863569,
+   "hit@5": 0.934156378600823,
+   "recall@5": 0.9120713305898491,
+   "ndcg@5": 0.8790458087000877,
+   "hit@10": 0.9382716049382716,
+   "recall@10": 0.9203703703703704,
+   "ndcg@10": 0.8821081165725855,
+   "mrr": 0.882213296053452,
+   "context_hit": 0.9238683127572016,
+   "gate_refused": 0.0,
+   "p50_ms": 289.6,
+   "p95_ms": 330.0
+  },
+  "by_type": {
+   "aggregation": {
+    "n": 15,
+    "hit@1": 0.8666666666666667,
+    "recall@1": 0.8133333333333332,
+    "ndcg@1": 0.8666666666666667,
+    "hit@3": 1.0,
+    "recall@3": 0.9733333333333333,
+    "ndcg@3": 0.9420619835714306,
+    "hit@5": 1.0,
+    "recall@5": 0.9733333333333333,
+    "ndcg@5": 0.9235770884144273,
+    "hit@10": 1.0,
+    "recall@10": 0.9866666666666667,
+    "ndcg@10": 0.9303835814226213,
+    "mrr": 0.9222222222222223,
+    "context_hit": 0.9333333333333333,
+    "gate_refused": 0.0,
+    "p50_ms": 295.7,
+    "p95_ms": 339.9
+   },
+   "multi-hop": {
+    "n": 19,
+    "hit@1": 0.7368421052631579,
+    "recall@1": 0.3333333333333333,
+    "ndcg@1": 0.7368421052631579,
+    "hit@3": 0.9473684210526315,
+    "recall@3": 0.46491228070175444,
+    "ndcg@3": 0.5251111460786851,
+    "hit@5": 1.0,
+    "recall@5": 0.5087719298245613,
+    "ndcg@5": 0.5482324649876243,
+    "hit@10": 1.0,
+    "recall@10": 0.6052631578947368,
+    "ndcg@10": 0.5872278448552639,
+    "mrr": 0.8552631578947368,
+    "context_hit": 1.0,
+    "gate_refused": 0.0,
+    "p50_ms": 302.4,
+    "p95_ms": 324.8
+   },
+   "multi-hop / versioning": {
+    "n": 1,
+    "hit@1": 1.0,
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "hit@3": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "hit@10": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "context_hit": 1.0,
+    "gate_refused": 0.0,
+    "p50_ms": 274.8,
+    "p95_ms": 274.8
+   },
+   "single-hop": {
+    "n": 451,
+    "hit@1": 0.8470066518847007,
+    "recall@1": 0.8314855875831486,
+    "ndcg@1": 0.8470066518847007,
+    "hit@3": 0.9135254988913526,
+    "recall@3": 0.9113082039911308,
+    "ndcg@3": 0.8849373591221795,
+    "hit@5": 0.9290465631929047,
+    "recall@5": 0.926829268292683,
+    "ndcg@5": 0.8912332369562336,
+    "hit@10": 0.9334811529933481,
+    "recall@10": 0.9312638580931264,
+    "ndcg@10": 0.8926639953008586,
+    "mrr": 0.8817568260502091,
+    "context_hit": 0.9201773835920177,
+    "gate_refused": 0.0,
+    "p50_ms": 289.0,
+    "p95_ms": 330.6
+   }
+  }
+ },
+ "unanswerable": {
+  "n": 2,
+  "gate_refused": 0
+ },
+ "per_question": [
+  {
+   "id": "Q001",
+   "type": "single-hop",
+   "first_rank": 19,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 292.4
+  },
+  {
+   "id": "Q002",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.3
+  },
+  {
+   "id": "Q003",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 258.2
+  },
+  {
+   "id": "Q004",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.3
+  },
+  {
+   "id": "Q005",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.4
+  },
+  {
+   "id": "Q006",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.7
+  },
+  {
+   "id": "Q007",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.1
+  },
+  {
+   "id": "Q008",
+   "type": "single-hop",
+   "first_rank": 10,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 292.3
+  },
+  {
+   "id": "Q009",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.5
+  },
+  {
+   "id": "Q010",
+   "type": "single-hop",
+   "first_rank": 22,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 278.4
+  },
+  {
+   "id": "Q011",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 320.3
+  },
+  {
+   "id": "Q012",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.9
+  },
+  {
+   "id": "Q013",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.8
+  },
+  {
+   "id": "Q014",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 255.1
+  },
+  {
+   "id": "Q015",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.5
+  },
+  {
+   "id": "Q016",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.2
+  },
+  {
+   "id": "Q017",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 317.5
+  },
+  {
+   "id": "Q018",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 337.4
+  },
+  {
+   "id": "Q019",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 257.5
+  },
+  {
+   "id": "Q020",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 264.0
+  },
+  {
+   "id": "Q021",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.3
+  },
+  {
+   "id": "Q022",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.6
+  },
+  {
+   "id": "Q023",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.6
+  },
+  {
+   "id": "Q024",
+   "type": "single-hop",
+   "first_rank": 6,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 297.4
+  },
+  {
+   "id": "Q025",
+   "type": "single-hop",
+   "first_rank": 4,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.0
+  },
+  {
+   "id": "Q026",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 273.6
+  },
+  {
+   "id": "Q027",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.3
+  },
+  {
+   "id": "Q028",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.8
+  },
+  {
+   "id": "Q029",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 277.9
+  },
+  {
+   "id": "Q030",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.8
+  },
+  {
+   "id": "Q031",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.8
+  },
+  {
+   "id": "Q032",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.6
+  },
+  {
+   "id": "Q033",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.7
+  },
+  {
+   "id": "Q034",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.1
+  },
+  {
+   "id": "Q035",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 329.1
+  },
+  {
+   "id": "Q036",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 269.9
+  },
+  {
+   "id": "Q037",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.2
+  },
+  {
+   "id": "Q038",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.6
+  },
+  {
+   "id": "Q039",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.9
+  },
+  {
+   "id": "Q040",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.6
+  },
+  {
+   "id": "Q041",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.2
+  },
+  {
+   "id": "Q042",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.5
+  },
+  {
+   "id": "Q043",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 342.1
+  },
+  {
+   "id": "Q044",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.2
+  },
+  {
+   "id": "Q045",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 268.0
+  },
+  {
+   "id": "Q046",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.9
+  },
+  {
+   "id": "Q047",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.5
+  },
+  {
+   "id": "Q048",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.3
+  },
+  {
+   "id": "Q049",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.7
+  },
+  {
+   "id": "Q050",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.2
+  },
+  {
+   "id": "Q051",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 341.6
+  },
+  {
+   "id": "Q052",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 380.1
+  },
+  {
+   "id": "Q053",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.9
+  },
+  {
+   "id": "Q054",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.8
+  },
+  {
+   "id": "Q055",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.0
+  },
+  {
+   "id": "Q056",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.4
+  },
+  {
+   "id": "Q057",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 277.5
+  },
+  {
+   "id": "Q058",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 291.7
+  },
+  {
+   "id": "Q059",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.8
+  },
+  {
+   "id": "Q060",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.3
+  },
+  {
+   "id": "Q061",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.7
+  },
+  {
+   "id": "Q062",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 347.8
+  },
+  {
+   "id": "Q063",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.1
+  },
+  {
+   "id": "Q064",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.2
+  },
+  {
+   "id": "Q065",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 342.6
+  },
+  {
+   "id": "Q066",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.0
+  },
+  {
+   "id": "Q067",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.1
+  },
+  {
+   "id": "Q068",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 262.6
+  },
+  {
+   "id": "Q069",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.0
+  },
+  {
+   "id": "Q070",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 256.1
+  },
+  {
+   "id": "Q071",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 308.9
+  },
+  {
+   "id": "Q072",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.7
+  },
+  {
+   "id": "Q073",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.5
+  },
+  {
+   "id": "Q074",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 273.1
+  },
+  {
+   "id": "Q075",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.2
+  },
+  {
+   "id": "Q076",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 308.1
+  },
+  {
+   "id": "Q077",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.2
+  },
+  {
+   "id": "Q078",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 269.4
+  },
+  {
+   "id": "Q079",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 325.4
+  },
+  {
+   "id": "Q080",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 268.5
+  },
+  {
+   "id": "Q081",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.8
+  },
+  {
+   "id": "Q082",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 259.7
+  },
+  {
+   "id": "Q083",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.1
+  },
+  {
+   "id": "Q084",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.4
+  },
+  {
+   "id": "Q085",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.0
+  },
+  {
+   "id": "Q086",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 342.3
+  },
+  {
+   "id": "Q087",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.6
+  },
+  {
+   "id": "Q088",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.9
+  },
+  {
+   "id": "Q089",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 263.5
+  },
+  {
+   "id": "Q090",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 285.1
+  },
+  {
+   "id": "Q091",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.5
+  },
+  {
+   "id": "Q092",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 308.1
+  },
+  {
+   "id": "Q093",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 318.9
+  },
+  {
+   "id": "Q094",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 341.3
+  },
+  {
+   "id": "Q095",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.5
+  },
+  {
+   "id": "Q096",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.1
+  },
+  {
+   "id": "Q097",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 331.1
+  },
+  {
+   "id": "Q098",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 305.0
+  },
+  {
+   "id": "Q099",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 321.7
+  },
+  {
+   "id": "Q100",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 271.3
+  },
+  {
+   "id": "Q101",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.1
+  },
+  {
+   "id": "Q102",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 311.2
+  },
+  {
+   "id": "Q103",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.5
+  },
+  {
+   "id": "Q104",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.3
+  },
+  {
+   "id": "Q105",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.4
+  },
+  {
+   "id": "Q106",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.0
+  },
+  {
+   "id": "Q107",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 316.6
+  },
+  {
+   "id": "Q108",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.7
+  },
+  {
+   "id": "Q109",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.9
+  },
+  {
+   "id": "Q110",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 261.7
+  },
+  {
+   "id": "Q111",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.3
+  },
+  {
+   "id": "Q112",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 261.6
+  },
+  {
+   "id": "Q113",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.3
+  },
+  {
+   "id": "Q114",
+   "type": "multi-hop / versioning",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.8
+  },
+  {
+   "id": "Q115",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 252.9
+  },
+  {
+   "id": "Q116",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.7
+  },
+  {
+   "id": "Q117",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 291.8
+  },
+  {
+   "id": "Q118",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 297.4
+  },
+  {
+   "id": "Q119",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.6
+  },
+  {
+   "id": "Q120",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.2
+  },
+  {
+   "id": "Q121",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 315.2
+  },
+  {
+   "id": "Q122",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 273.3
+  },
+  {
+   "id": "Q123",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.0
+  },
+  {
+   "id": "Q124",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.0
+  },
+  {
+   "id": "Q125",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.0
+  },
+  {
+   "id": "Q126",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.0
+  },
+  {
+   "id": "Q127",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.3
+  },
+  {
+   "id": "Q128",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.5
+  },
+  {
+   "id": "Q129",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.8
+  },
+  {
+   "id": "Q130",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.4
+  },
+  {
+   "id": "Q131",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.8
+  },
+  {
+   "id": "Q132",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.2
+  },
+  {
+   "id": "Q133",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 277.2
+  },
+  {
+   "id": "Q134",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.8
+  },
+  {
+   "id": "Q135",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.3
+  },
+  {
+   "id": "Q136",
+   "type": "single-hop",
+   "first_rank": 5,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 276.8
+  },
+  {
+   "id": "Q137",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 245.6
+  },
+  {
+   "id": "Q138",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.8
+  },
+  {
+   "id": "Q139",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 259.4
+  },
+  {
+   "id": "Q140",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.1
+  },
+  {
+   "id": "Q141",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.8
+  },
+  {
+   "id": "Q142",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 297.8
+  },
+  {
+   "id": "Q143",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 321.0
+  },
+  {
+   "id": "Q144",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.5
+  },
+  {
+   "id": "Q145",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.4
+  },
+  {
+   "id": "Q146",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.3
+  },
+  {
+   "id": "Q147",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.7
+  },
+  {
+   "id": "Q148",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.9
+  },
+  {
+   "id": "Q149",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.2
+  },
+  {
+   "id": "Q150",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.8
+  },
+  {
+   "id": "Q151",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 291.4
+  },
+  {
+   "id": "Q152",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 297.9
+  },
+  {
+   "id": "Q153",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.9
+  },
+  {
+   "id": "Q154",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 258.1
+  },
+  {
+   "id": "Q155",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 256.6
+  },
+  {
+   "id": "Q156",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 349.2
+  },
+  {
+   "id": "Q157",
+   "type": "single-hop",
+   "first_rank": 5,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 250.3
+  },
+  {
+   "id": "Q158",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.0
+  },
+  {
+   "id": "Q159",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.3
+  },
+  {
+   "id": "Q160",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 264.9
+  },
+  {
+   "id": "Q161",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 261.7
+  },
+  {
+   "id": "Q162",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.5
+  },
+  {
+   "id": "Q163",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.4
+  },
+  {
+   "id": "Q164",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.3
+  },
+  {
+   "id": "Q165",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 311.1
+  },
+  {
+   "id": "Q166",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.1
+  },
+  {
+   "id": "Q167",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 315.9
+  },
+  {
+   "id": "Q168",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.9
+  },
+  {
+   "id": "Q169",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.5
+  },
+  {
+   "id": "Q170",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.2
+  },
+  {
+   "id": "Q171",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.1
+  },
+  {
+   "id": "Q172",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.9
+  },
+  {
+   "id": "Q173",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 324.2
+  },
+  {
+   "id": "Q174",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.8
+  },
+  {
+   "id": "Q175",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 257.1
+  },
+  {
+   "id": "Q176",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.5
+  },
+  {
+   "id": "Q177",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.2
+  },
+  {
+   "id": "Q178",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 315.2
+  },
+  {
+   "id": "Q179",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 269.2
+  },
+  {
+   "id": "Q180",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.7
+  },
+  {
+   "id": "Q181",
+   "type": "single-hop",
+   "first_rank": 4,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.4
+  },
+  {
+   "id": "Q182",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 248.1
+  },
+  {
+   "id": "Q183",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.0
+  },
+  {
+   "id": "Q184",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 254.2
+  },
+  {
+   "id": "Q185",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 308.2
+  },
+  {
+   "id": "Q186",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.3
+  },
+  {
+   "id": "Q187",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.4
+  },
+  {
+   "id": "Q188",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.2
+  },
+  {
+   "id": "Q189",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.2
+  },
+  {
+   "id": "Q190",
+   "type": "single-hop",
+   "first_rank": 11,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 265.2
+  },
+  {
+   "id": "Q191",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.2
+  },
+  {
+   "id": "Q192",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.9
+  },
+  {
+   "id": "Q193",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.0
+  },
+  {
+   "id": "Q194",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.4
+  },
+  {
+   "id": "Q195",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.3
+  },
+  {
+   "id": "Q196",
+   "type": "single-hop",
+   "first_rank": 5,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 308.8
+  },
+  {
+   "id": "Q197",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.3
+  },
+  {
+   "id": "Q198",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 353.7
+  },
+  {
+   "id": "Q199",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 264.7
+  },
+  {
+   "id": "Q200",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 297.4
+  },
+  {
+   "id": "Q201",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.1
+  },
+  {
+   "id": "Q202",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.9
+  },
+  {
+   "id": "Q203",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 246.0
+  },
+  {
+   "id": "Q204",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 260.6
+  },
+  {
+   "id": "Q205",
+   "type": "single-hop",
+   "first_rank": 5,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 286.1
+  },
+  {
+   "id": "Q206",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 268.9
+  },
+  {
+   "id": "Q207",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.1
+  },
+  {
+   "id": "Q208",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 257.8
+  },
+  {
+   "id": "Q209",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 259.7
+  },
+  {
+   "id": "Q210",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.8
+  },
+  {
+   "id": "Q211",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.5
+  },
+  {
+   "id": "Q212",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.9
+  },
+  {
+   "id": "Q213",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.4
+  },
+  {
+   "id": "Q214",
+   "type": "single-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.5
+  },
+  {
+   "id": "Q215",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 305.9
+  },
+  {
+   "id": "Q216",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.5
+  },
+  {
+   "id": "Q217",
+   "type": "single-hop",
+   "first_rank": 3,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.3
+  },
+  {
+   "id": "Q218",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.5
+  },
+  {
+   "id": "Q219",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.6
+  },
+  {
+   "id": "Q220",
+   "type": "single-hop",
+   "first_rank": 4,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.9
+  },
+  {
+   "id": "Q221",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.4
+  },
+  {
+   "id": "Q222",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.6
+  },
+  {
+   "id": "Q223",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 259.7
+  },
+  {
+   "id": "Q224",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.7
+  },
+  {
+   "id": "Q225",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.4
+  },
+  {
+   "id": "Q226",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 360.8
+  },
+  {
+   "id": "Q227",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.2
+  },
+  {
+   "id": "Q228",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 326.5
+  },
+  {
+   "id": "Q229",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 313.2
+  },
+  {
+   "id": "Q230",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 291.5
+  },
+  {
+   "id": "Q231",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.1
+  },
+  {
+   "id": "Q232",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 285.0
+  },
+  {
+   "id": "Q233",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 336.0
+  },
+  {
+   "id": "Q234",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 291.6
+  },
+  {
+   "id": "Q235",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.3
+  },
+  {
+   "id": "Q236",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.9
+  },
+  {
+   "id": "Q237",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.7
+  },
+  {
+   "id": "Q238",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 318.3
+  },
+  {
+   "id": "Q239",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.6
+  },
+  {
+   "id": "Q240",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.0
+  },
+  {
+   "id": "Q241",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 295.1
+  },
+  {
+   "id": "Q242",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.3
+  },
+  {
+   "id": "Q243",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 285.4
+  },
+  {
+   "id": "Q244",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 283.0
+  },
+  {
+   "id": "Q245",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 336.2
+  },
+  {
+   "id": "Q246",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 327.1
+  },
+  {
+   "id": "Q247",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 272.7
+  },
+  {
+   "id": "Q248",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.4
+  },
+  {
+   "id": "Q249",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 287.2
+  },
+  {
+   "id": "Q250",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 269.9
+  },
+  {
+   "id": "Q251",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 282.9
+  },
+  {
+   "id": "Q252",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.2
+  },
+  {
+   "id": "Q253",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.8
+  },
+  {
+   "id": "Q254",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 317.8
+  },
+  {
+   "id": "Q255",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 261.5
+  },
+  {
+   "id": "Q256",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.4
+  },
+  {
+   "id": "Q257",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.4
+  },
+  {
+   "id": "Q258",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.4
+  },
+  {
+   "id": "Q259",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.9
+  },
+  {
+   "id": "Q260",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 326.0
+  },
+  {
+   "id": "Q261",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.1
+  },
+  {
+   "id": "Q262",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.8
+  },
+  {
+   "id": "Q263",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.3
+  },
+  {
+   "id": "Q264",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.1
+  },
+  {
+   "id": "Q265",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 259.4
+  },
+  {
+   "id": "Q266",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.3
+  },
+  {
+   "id": "Q267",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 282.4
+  },
+  {
+   "id": "Q268",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.6
+  },
+  {
+   "id": "Q269",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.5
+  },
+  {
+   "id": "Q270",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.3
+  },
+  {
+   "id": "Q271",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 304.7
+  },
+  {
+   "id": "Q272",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.6
+  },
+  {
+   "id": "Q273",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 262.7
+  },
+  {
+   "id": "Q274",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 289.2
+  },
+  {
+   "id": "Q275",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.1
+  },
+  {
+   "id": "Q276",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.2
+  },
+  {
+   "id": "Q277",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 276.9
+  },
+  {
+   "id": "Q278",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.1
+  },
+  {
+   "id": "Q279",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 263.0
+  },
+  {
+   "id": "Q280",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 292.5
+  },
+  {
+   "id": "Q281",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.3
+  },
+  {
+   "id": "Q282",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 327.8
+  },
+  {
+   "id": "Q283",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 303.2
+  },
+  {
+   "id": "Q284",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 279.9
+  },
+  {
+   "id": "Q285",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 314.8
+  },
+  {
+   "id": "Q286",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 261.2
+  },
+  {
+   "id": "Q287",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 277.6
+  },
+  {
+   "id": "Q288",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.4
+  },
+  {
+   "id": "Q289",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 321.0
+  },
+  {
+   "id": "Q290",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 277.6
+  },
+  {
+   "id": "Q291",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.3
+  },
+  {
+   "id": "Q292",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.2
+  },
+  {
+   "id": "Q293",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 263.1
+  },
+  {
+   "id": "Q294",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.7
+  },
+  {
+   "id": "Q295",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 305.2
+  },
+  {
+   "id": "Q296",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.0
+  },
+  {
+   "id": "Q297",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.1
+  },
+  {
+   "id": "Q298",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.3
+  },
+  {
+   "id": "Q299",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.6
+  },
+  {
+   "id": "Q300",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.0
+  },
+  {
+   "id": "Q301",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 281.8
+  },
+  {
+   "id": "Q302",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.8
+  },
+  {
+   "id": "Q303",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.3
+  },
+  {
+   "id": "Q304",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 270.6
+  },
+  {
+   "id": "Q305",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 288.7
+  },
+  {
+   "id": "Q306",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 298.6
+  },
+  {
+   "id": "Q307",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.4
+  },
+  {
+   "id": "Q308",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.2
+  },
+  {
+   "id": "Q309",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 261.7
+  },
+  {
+   "id": "Q310",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 288.6
+  },
+  {
+   "id": "Q311",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.7
+  },
+  {
+   "id": "Q312",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.0
+  },
+  {
+   "id": "Q313",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.8
+  },
+  {
+   "id": "Q314",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 311.4
+  },
+  {
+   "id": "Q315",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 302.2
+  },
+  {
+   "id": "Q316",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.3
+  },
+  {
+   "id": "Q317",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.0
+  },
+  {
+   "id": "Q318",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.3
+  },
+  {
+   "id": "Q319",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.6
+  },
+  {
+   "id": "Q320",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.5
+  },
+  {
+   "id": "Q321",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.8
+  },
+  {
+   "id": "Q322",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.9
+  },
+  {
+   "id": "Q323",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.6
+  },
+  {
+   "id": "Q324",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.1
+  },
+  {
+   "id": "Q325",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.7
+  },
+  {
+   "id": "Q326",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 285.8
+  },
+  {
+   "id": "Q327",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.5
+  },
+  {
+   "id": "Q328",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.7
+  },
+  {
+   "id": "Q329",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 321.8
+  },
+  {
+   "id": "Q330",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 358.3
+  },
+  {
+   "id": "Q331",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.3
+  },
+  {
+   "id": "Q332",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.2
+  },
+  {
+   "id": "Q333",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.8
+  },
+  {
+   "id": "Q334",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.9
+  },
+  {
+   "id": "Q335",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.3
+  },
+  {
+   "id": "Q336",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 312.6
+  },
+  {
+   "id": "Q337",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 312.5
+  },
+  {
+   "id": "Q338",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.0
+  },
+  {
+   "id": "Q339",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.7
+  },
+  {
+   "id": "Q340",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.3
+  },
+  {
+   "id": "Q341",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 278.2
+  },
+  {
+   "id": "Q342",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 298.4
+  },
+  {
+   "id": "Q343",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.3
+  },
+  {
+   "id": "Q344",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.5
+  },
+  {
+   "id": "Q345",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 273.1
+  },
+  {
+   "id": "Q346",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.7
+  },
+  {
+   "id": "Q347",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 256.0
+  },
+  {
+   "id": "Q348",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 327.8
+  },
+  {
+   "id": "Q349",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.1
+  },
+  {
+   "id": "Q350",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.0
+  },
+  {
+   "id": "Q351",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.2
+  },
+  {
+   "id": "Q352",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.4
+  },
+  {
+   "id": "Q353",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.1
+  },
+  {
+   "id": "Q354",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 285.8
+  },
+  {
+   "id": "Q355",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 328.6
+  },
+  {
+   "id": "Q356",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.6
+  },
+  {
+   "id": "Q357",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 311.0
+  },
+  {
+   "id": "Q358",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 298.7
+  },
+  {
+   "id": "Q359",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.4
+  },
+  {
+   "id": "Q360",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.6
+  },
+  {
+   "id": "Q361",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.0
+  },
+  {
+   "id": "Q362",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.7
+  },
+  {
+   "id": "Q363",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.7
+  },
+  {
+   "id": "Q364",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 256.3
+  },
+  {
+   "id": "Q365",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.4
+  },
+  {
+   "id": "Q366",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 322.0
+  },
+  {
+   "id": "Q367",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.8
+  },
+  {
+   "id": "Q368",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.3
+  },
+  {
+   "id": "Q369",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.0
+  },
+  {
+   "id": "Q370",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 310.3
+  },
+  {
+   "id": "Q371",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.6
+  },
+  {
+   "id": "Q372",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.0
+  },
+  {
+   "id": "Q373",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.8
+  },
+  {
+   "id": "Q374",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.6
+  },
+  {
+   "id": "Q375",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 297.9
+  },
+  {
+   "id": "Q376",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.0
+  },
+  {
+   "id": "Q377",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.3
+  },
+  {
+   "id": "Q378",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.7
+  },
+  {
+   "id": "Q379",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 273.2
+  },
+  {
+   "id": "Q380",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 298.2
+  },
+  {
+   "id": "Q381",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.1
+  },
+  {
+   "id": "Q382",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 242.8
+  },
+  {
+   "id": "Q383",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 323.6
+  },
+  {
+   "id": "Q384",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.3
+  },
+  {
+   "id": "Q385",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 310.9
+  },
+  {
+   "id": "Q386",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 292.6
+  },
+  {
+   "id": "Q387",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.8
+  },
+  {
+   "id": "Q388",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.8
+  },
+  {
+   "id": "Q389",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.1
+  },
+  {
+   "id": "Q390",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.4
+  },
+  {
+   "id": "Q391",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 282.3
+  },
+  {
+   "id": "Q392",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.5
+  },
+  {
+   "id": "Q393",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.6
+  },
+  {
+   "id": "Q394",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 315.3
+  },
+  {
+   "id": "Q395",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 274.8
+  },
+  {
+   "id": "Q396",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.2
+  },
+  {
+   "id": "Q397",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 282.3
+  },
+  {
+   "id": "Q398",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.7
+  },
+  {
+   "id": "Q399",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.8
+  },
+  {
+   "id": "Q400",
+   "type": "single-hop",
+   "first_rank": null,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 277.4
+  },
+  {
+   "id": "Q401",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 289.0
+  },
+  {
+   "id": "Q402",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 260.7
+  },
+  {
+   "id": "Q403",
+   "type": "aggregation",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 322.9
+  },
+  {
+   "id": "Q404",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 343.6
+  },
+  {
+   "id": "Q405",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 264.8
+  },
+  {
+   "id": "Q406",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 273.1
+  },
+  {
+   "id": "Q407",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 270.4
+  },
+  {
+   "id": "Q408",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.6
+  },
+  {
+   "id": "Q409",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.0
+  },
+  {
+   "id": "Q410",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 320.0
+  },
+  {
+   "id": "Q411",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 267.6
+  },
+  {
+   "id": "Q412",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.8
+  },
+  {
+   "id": "Q413",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.4
+  },
+  {
+   "id": "Q414",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 305.5
+  },
+  {
+   "id": "Q415",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 316.3
+  },
+  {
+   "id": "Q416",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 284.3
+  },
+  {
+   "id": "Q417",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 253.1
+  },
+  {
+   "id": "Q418",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.8
+  },
+  {
+   "id": "Q419",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.7
+  },
+  {
+   "id": "Q420",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.1
+  },
+  {
+   "id": "Q421",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.7
+  },
+  {
+   "id": "Q422",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 287.1
+  },
+  {
+   "id": "Q423",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 379.4
+  },
+  {
+   "id": "Q424",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 341.4
+  },
+  {
+   "id": "Q425",
+   "type": "aggregation",
+   "first_rank": 3,
+   "context_hit": false,
+   "gate_refused": false,
+   "ms": 282.0
+  },
+  {
+   "id": "Q426",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 329.6
+  },
+  {
+   "id": "Q427",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 339.4
+  },
+  {
+   "id": "Q428",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.1
+  },
+  {
+   "id": "Q429",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 343.7
+  },
+  {
+   "id": "Q430",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.6
+  },
+  {
+   "id": "Q431",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 373.1
+  },
+  {
+   "id": "Q432",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 330.1
+  },
+  {
+   "id": "Q433",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 306.0
+  },
+  {
+   "id": "Q434",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.6
+  },
+  {
+   "id": "Q435",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.5
+  },
+  {
+   "id": "Q436",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 291.9
+  },
+  {
+   "id": "Q437",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.0
+  },
+  {
+   "id": "Q438",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 312.1
+  },
+  {
+   "id": "Q439",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 313.8
+  },
+  {
+   "id": "Q440",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 316.0
+  },
+  {
+   "id": "Q441",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 340.4
+  },
+  {
+   "id": "Q442",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.8
+  },
+  {
+   "id": "Q443",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 305.4
+  },
+  {
+   "id": "Q444",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 321.5
+  },
+  {
+   "id": "Q445",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 276.6
+  },
+  {
+   "id": "Q446",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 290.9
+  },
+  {
+   "id": "Q447",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 295.0
+  },
+  {
+   "id": "Q448",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 272.1
+  },
+  {
+   "id": "Q449",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 293.7
+  },
+  {
+   "id": "Q450",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.4
+  },
+  {
+   "id": "Q451",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 315.7
+  },
+  {
+   "id": "Q452",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 281.4
+  },
+  {
+   "id": "Q453",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.2
+  },
+  {
+   "id": "Q454",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.7
+  },
+  {
+   "id": "Q455",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 299.8
+  },
+  {
+   "id": "Q456",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 271.4
+  },
+  {
+   "id": "Q457",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 317.0
+  },
+  {
+   "id": "Q458",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 309.4
+  },
+  {
+   "id": "Q459",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 285.3
+  },
+  {
+   "id": "Q460",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 269.9
+  },
+  {
+   "id": "Q461",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 313.4
+  },
+  {
+   "id": "Q462",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 265.4
+  },
+  {
+   "id": "Q463",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 339.3
+  },
+  {
+   "id": "Q464",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 331.3
+  },
+  {
+   "id": "Q465",
+   "type": "single-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 275.9
+  },
+  {
+   "id": "Q466",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 286.1
+  },
+  {
+   "id": "Q467",
+   "type": "multi-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.2
+  },
+  {
+   "id": "Q468",
+   "type": "multi-hop",
+   "first_rank": 4,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 303.2
+  },
+  {
+   "id": "Q469",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.8
+  },
+  {
+   "id": "Q470",
+   "type": "multi-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 304.1
+  },
+  {
+   "id": "Q471",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 301.8
+  },
+  {
+   "id": "Q472",
+   "type": "multi-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 285.9
+  },
+  {
+   "id": "Q473",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.3
+  },
+  {
+   "id": "Q474",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.4
+  },
+  {
+   "id": "Q475",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 280.2
+  },
+  {
+   "id": "Q476",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 300.7
+  },
+  {
+   "id": "Q477",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 302.7
+  },
+  {
+   "id": "Q478",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 314.4
+  },
+  {
+   "id": "Q479",
+   "type": "multi-hop",
+   "first_rank": 2,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 325.1
+  },
+  {
+   "id": "Q480",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 323.3
+  },
+  {
+   "id": "Q481",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 294.6
+  },
+  {
+   "id": "Q482",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 324.8
+  },
+  {
+   "id": "Q483",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 318.3
+  },
+  {
+   "id": "Q484",
+   "type": "multi-hop",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 319.5
+  },
+  {
+   "id": "Q485",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 307.1
+  },
+  {
+   "id": "Q486",
+   "type": "aggregation",
+   "first_rank": 1,
+   "context_hit": true,
+   "gate_refused": false,
+   "ms": 296.3
+  },
+  {
+   "id": "Q487",
+   "type": "unanswerable",
+   "gate_refused": false,
+   "ms": 290.2
+  },
+  {
+   "id": "Q488",
+   "type": "unanswerable",
+   "gate_refused": false,
+   "ms": 272.3
+  }
+ ]
+}
