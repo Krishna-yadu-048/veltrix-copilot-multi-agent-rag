@@ -1,5 +1,7 @@
 # Veltrix Copilot
 
+[![CI](https://github.com/Krishna-yadu-048/veltrix-copilot-multi-agent-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Krishna-yadu-048/veltrix-copilot-multi-agent-rag/actions/workflows/ci.yml)
+
 Veltrix Copilot is an internal assistant for **Veltrix Systems**, a made-up industrial software company with a
 very real-looking pile of paperwork: 650 documents covering policies, projects, customers, incidents, finance
 reports, meeting notes and more. All of them are AI-generated (more on that [below](#about-the-documents)).
@@ -259,7 +261,15 @@ tests/           run them with: uv run pytest
 ```
 
 The tests don't need Ollama, the internet or Google, so they run anywhere in a couple of seconds.
+---
 
+## Roadmap
+
+- [x] **Fresh clones run out of the box:** the document corpus is in the repo, plus lint and tests on GitHub Actions
+- [ ] **Switchable LLM providers:** Ollama (default), OpenAI or Groq, chosen in `.env` or from the Status page
+- [ ] **Retrieval metrics:** Recall@k, MRR and nDCG@k on the 488-question eval set, with a recorded baseline
+- [ ] **Hybrid search and reranking:** keyword + vector search fused with RRF, reranked by `bge-reranker-v2-m3`, with an ablation table
+- [ ] **Answer quality with an LLM judge:** correctness, faithfulness and refusal accuracy, checked against hand-labelled answers
 ---
 
 ## When something goes wrong
