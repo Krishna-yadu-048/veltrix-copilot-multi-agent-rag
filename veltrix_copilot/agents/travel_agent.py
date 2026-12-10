@@ -6,15 +6,15 @@ import re
 import uuid
 from datetime import date, datetime, timedelta
 
-from veltrix_copilot.core import currency, llm
-from veltrix_copilot.travel import policy_checks, travel_rules, trips
 from veltrix_copilot.agents import plans as followups
 from veltrix_copilot.agents.base import AgentResult
+from veltrix_copilot.core import currency, llm
 from veltrix_copilot.core.config import settings
 from veltrix_copilot.core.dates import fmt_day, resolve_start_date
-from veltrix_copilot.tools.mcp_client import ToolError, call_tool
 from veltrix_copilot.core.schemas import Itinerary, TripRequest
 from veltrix_copilot.core.util import duration
+from veltrix_copilot.tools.mcp_client import ToolError, call_tool
+from veltrix_copilot.travel import policy_checks, travel_rules, trips
 
 log = logging.getLogger(__name__)
 
@@ -572,7 +572,7 @@ def unsaved_plan(state: dict) -> dict | None:
 
 async def save_trip(plan: dict, state: dict) -> AgentResult:
     """Save a planned trip to the register, then add it to Google Calendar (asking first if it clashes)."""
-    from veltrix_copilot.agents import calendar_agent      # here: calendar_agent imports this module
+    from veltrix_copilot.agents import calendar_agent  # here: calendar_agent imports this module
 
     trip_id = await trips.try_call(trips.add, plan, state.get("session_id"))
     if not trip_id:

@@ -17,17 +17,17 @@ from pathlib import PurePath, PurePosixPath
 from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.responses import JSONResponse
 
-from veltrix_copilot.api import chat_store
-from veltrix_copilot.knowledge import db, doc_versions
-from veltrix_copilot.core import llm
-from veltrix_copilot.travel import trip_service, trips
 from veltrix_copilot.agents import travel_agent
+from veltrix_copilot.api import chat_store
+from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
+from veltrix_copilot.core.schemas import ChatRequest, ChatResponse, ResetRequest, Source, TripApply, TripChange
+from veltrix_copilot.knowledge import db, doc_versions
 from veltrix_copilot.knowledge import ingest as ingest_mod
 from veltrix_copilot.knowledge.loaders import SUPPORTED
-from veltrix_copilot.tools.mcp_client import ToolError, ToolUnavailable, call_tool, list_tools
 from veltrix_copilot.orchestrator.graph import build_graph, run_turn
-from veltrix_copilot.core.schemas import ChatRequest, ChatResponse, ResetRequest, Source, TripApply, TripChange
+from veltrix_copilot.tools.mcp_client import ToolError, ToolUnavailable, call_tool, list_tools
+from veltrix_copilot.travel import trip_service, trips
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("api")
@@ -121,7 +121,7 @@ async def chat(req: ChatRequest) -> ChatResponse:
     try:
         state = await asyncio.wait_for(run_turn(STATE["graph"], req.session_id, message, memory=memory),
                                        timeout=settings.request_timeout_seconds)
-    except asyncio.TimeoutError:
+    except TimeoutError:
         raise HTTPException(504, "The assistant took too long. The model may have spilled out of GPU memory; check `ollama ps`.")
     except Exception:
         log.exception("chat failed")

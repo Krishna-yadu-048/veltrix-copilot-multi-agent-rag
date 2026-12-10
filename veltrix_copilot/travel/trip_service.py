@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 from datetime import date
 
-from veltrix_copilot.core import currency
-from veltrix_copilot.travel import trips
 from veltrix_copilot.agents import calendar_agent, email_agent, travel_agent
 from veltrix_copilot.agents.plans import plan_label
+from veltrix_copilot.core import currency
 from veltrix_copilot.core.config import ROOT
 from veltrix_copilot.core.dates import fmt_day
 from veltrix_copilot.tools.mcp_client import ToolError, ToolUnavailable
+from veltrix_copilot.travel import trips
 
 CITIES_FILE = ROOT / "mcp_servers" / "data" / "cities.json"
 CURRENCIES = ["USD", "INR", "GBP", "EUR"]

@@ -5,7 +5,7 @@ import hashlib
 import json
 import logging
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
@@ -144,7 +144,7 @@ class GoogleCalendarBackend:
 
     def list_events(self, from_date: str = "") -> list[dict]:
         since = (datetime.fromisoformat(from_date[:10]) if from_date
-                 else datetime.now() - timedelta(days=60)).replace(tzinfo=timezone.utc)
+                 else datetime.now() - timedelta(days=60)).replace(tzinfo=UTC)
         resp = self._run(self.service().events().list(
             calendarId=self.calendar_id, privateExtendedProperty=f"createdBy={CREATED_BY}",
             timeMin=since.isoformat(), singleEvents=True, orderBy="startTime", maxResults=250))

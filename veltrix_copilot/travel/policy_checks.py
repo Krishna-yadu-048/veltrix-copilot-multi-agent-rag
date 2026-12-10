@@ -4,9 +4,9 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from veltrix_copilot.core.util import SENTENCES, clean_line, duration
 from veltrix_copilot.knowledge import doc_versions
 from veltrix_copilot.travel import travel_rules
-from veltrix_copilot.core.util import SENTENCES, clean_line, duration
 
 ICON = {"ok": "✅", "warn": "⚠️", "info": "ℹ️"}
 

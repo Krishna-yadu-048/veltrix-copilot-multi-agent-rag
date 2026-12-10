@@ -1,17 +1,15 @@
 """Pydantic models: what the LLM must return (structured output) and what the API speaks."""
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel, Field
 
 
 class TripRequest(BaseModel):
-    destination: Optional[str] = Field(None, description="City to travel to, e.g. 'London'")
-    origin: Optional[str] = Field(None, description="City travelling from, if the user said it")
-    days: Optional[int] = Field(None, description="Length of the trip in days, if stated")
-    budget_usd: Optional[float] = Field(None, description="Total budget in US dollars, if stated")
-    start_date: Optional[str] = Field(None, description="Start date as YYYY-MM-DD if the user gave an exact date")
+    destination: str | None = Field(None, description="City to travel to, e.g. 'London'")
+    origin: str | None = Field(None, description="City travelling from, if the user said it")
+    days: int | None = Field(None, description="Length of the trip in days, if stated")
+    budget_usd: float | None = Field(None, description="Total budget in US dollars, if stated")
+    start_date: str | None = Field(None, description="Start date as YYYY-MM-DD if the user gave an exact date")
 
 
 class EmailDraft(BaseModel):
@@ -22,8 +20,8 @@ class EmailDraft(BaseModel):
 
 class EventRequest(BaseModel):
     title: str
-    date: Optional[str] = Field(None, description="YYYY-MM-DD")
-    start_time: Optional[str] = Field(None, description="HH:MM 24-hour")
+    date: str | None = Field(None, description="YYYY-MM-DD")
+    start_time: str | None = Field(None, description="HH:MM 24-hour")
     duration_minutes: int = 60
 
 
@@ -45,8 +43,8 @@ class Source(BaseModel):
     doc_name: str
     chunk_index: int
     snippet: str
-    page: Optional[int] = None        # PDF page number (1-based)
-    section: Optional[str] = None     # heading the passage sits under (Markdown / Word)
+    page: int | None = None        # PDF page number (1-based)
+    section: str | None = None     # heading the passage sits under (Markdown / Word)
     quote: str = ""                   # the sentence the answer relied on (found in code)
     passage: str = ""                 # the full passage, so the user can check it
 
@@ -62,25 +60,25 @@ class ChatResponse(BaseModel):
     actions: list[str] = []
     plan: list[str] = []
     timings: dict[str, float] = {}
-    ask: Optional[str] = None      # "yes_no" when the answer ends with a yes/no question (the app shows buttons)
+    ask: str | None = None      # "yes_no" when the answer ends with a yes/no question (the app shows buttons)
 
 
 class TripPicks(BaseModel):
-    outbound: Optional[str] = Field(None, max_length=120, description="flight_key of the chosen outbound option")
-    return_: Optional[str] = Field(None, alias="return", max_length=120)
-    hotel: Optional[str] = Field(None, max_length=200)
+    outbound: str | None = Field(None, max_length=120, description="flight_key of the chosen outbound option")
+    return_: str | None = Field(None, alias="return", max_length=120)
+    hotel: str | None = Field(None, max_length=200)
 
     model_config = {"populate_by_name": True}
 
 
 class TripChange(BaseModel):
     """What the Trips page sends: changed inputs and chosen options. Prices are always computed on the server."""
-    origin: Optional[str] = Field(None, max_length=60)
-    destination: Optional[str] = Field(None, max_length=60)
-    start: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
-    nights: Optional[int] = Field(None, ge=1, le=14)
-    budget_amount: Optional[float] = Field(None, gt=0, le=10_000_000)
-    budget_currency: Optional[str] = Field(None, max_length=3)
+    origin: str | None = Field(None, max_length=60)
+    destination: str | None = Field(None, max_length=60)
+    start: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    nights: int | None = Field(None, ge=1, le=14)
+    budget_amount: float | None = Field(None, gt=0, le=10_000_000)
+    budget_currency: str | None = Field(None, max_length=3)
     no_budget: bool = False
     picks: TripPicks = TripPicks()
 

@@ -1,8 +1,8 @@
 """Postgres + pgvector access. Every query is parameterised (no f-string SQL with user input)."""
 from __future__ import annotations
 
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Iterator
 
 import psycopg
 import psycopg.conninfo

@@ -8,9 +8,9 @@ from pathlib import Path
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from veltrix_copilot.knowledge import db
 from veltrix_copilot.core import llm
 from veltrix_copilot.core.config import settings
+from veltrix_copilot.knowledge import db
 from veltrix_copilot.knowledge.loaders import load_segments, supported
 
 

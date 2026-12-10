@@ -1,8 +1,14 @@
 """Issue: prices didn't match the country (everything was shown in USD only)."""
 import pytest
 
+from veltrix_copilot.agents.travel_agent import (
+    budget_line,
+    parse_budget,
+    plan_summary_text,
+    render_cost_table,
+    sanitize_itinerary,
+)
 from veltrix_copilot.core import currency
-from veltrix_copilot.agents.travel_agent import budget_line, parse_budget, plan_summary_text, render_cost_table, sanitize_itinerary
 
 
 def test_indian_grouping_and_symbols():

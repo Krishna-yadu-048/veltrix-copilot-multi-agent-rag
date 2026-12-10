@@ -6,8 +6,7 @@ import httpx
 import pytest
 
 from mcp_servers import travel_server
-from mcp_servers.serpapi_client import (SerpApiBudgetError, SerpApiClient, SerpApiError, parse_flights,
-                                        parse_hotels)
+from mcp_servers.serpapi_client import SerpApiBudgetError, SerpApiClient, SerpApiError, parse_flights, parse_hotels
 
 KEY = "sk_test_SECRET_1234567890"
 LONDON = {"name": "London", "code": "LHR", "tz": "Europe/London"}

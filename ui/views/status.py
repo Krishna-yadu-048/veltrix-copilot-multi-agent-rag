@@ -33,7 +33,7 @@ def status_tab(health: dict | None, api_url: str) -> None:
     ok_count = sum(bool(health.get(k, {}).get("ok")) for k, _, _ in SERVICES)
     st.markdown(f"**{ok_count} of {len(SERVICES)} services running** · API at `{api_url}`")
     cols = st.columns(2)
-    for i, (key, short, label) in enumerate(SERVICES):
+    for i, (key, _short, label) in enumerate(SERVICES):
         info = health.get(key, {})
         with cols[i % 2].container(border=True):
             backend = f" · :blue-badge[{BACKENDS.get(info.get('backend'), info.get('backend'))}]" if info.get("backend") else ""
