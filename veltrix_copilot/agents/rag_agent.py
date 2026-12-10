@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+from dataclasses import dataclass, field
 from pathlib import PurePosixPath
 
 from veltrix_copilot.agents.base import AgentResult
@@ -73,6 +74,39 @@ def pinned(question: str, skip: dict[str, str] | None = None) -> lookup.Found:
     except Exception:
         log.exception("Document lookup failed; using search only")
         return lookup.Found()
+
+
+@dataclass
+class Retrieval:
+    """Everything the app retrieves for a question, before the model sees it. The evals score this same object,
+    so what they measure is exactly what the app does."""
+    found: lookup.Found                                   # documents the question points at, found in code
+    candidates: list[dict] = field(default_factory=list)  # nearest passages by vector search, closest first
+    skip: dict[str, str] = field(default_factory=dict)    # older document versions left out: {older: newer}
+
+    def search_hits(self, top_k: int) -> list[dict]:
+        """The top_k nearest passages, minus documents already found in code."""
+        names = self.found.names()
+        return [c for c in self.candidates[:top_k] if c["doc_name"] not in names]
+
+    def context(self, top_k: int, max_distance: float) -> list[dict] | None:
+        """The passages the model gets, or None when the relevance gate refuses (nothing found in code and
+        nothing close enough). Found documents come first; next to them, only close search hits are kept."""
+        hits = self.search_hits(top_k)
+        if not self.found.chunks and (not hits or hits[0]["distance"] > max_distance):
+            return None
+        return self.found.chunks + [c for c in hits if not self.found.chunks or c["distance"] <= max_distance]
+
+    def ranking(self) -> list[str]:
+        """Document names, best first and without repeats: found in code (in lookup order), then by search."""
+        return list(dict.fromkeys([c["doc_name"] for c in self.found.chunks] +
+                                  [c["doc_name"] for c in self.candidates]))
+
+
+def retrieval(question: str, k: int | None = None, skip: dict[str, str] | None = None) -> Retrieval:
+    """Code lookups plus the k nearest passages (default RAG_TOP_K), newest document versions only."""
+    skip = versions_to_skip(question) if skip is None else skip
+    return Retrieval(found=pinned(question, skip), candidates=retrieve(question, k=k, exclude=list(skip)), skip=skip)
 
 
 def match_document(question: str, names: list[str]) -> str | None:
@@ -195,17 +229,16 @@ def answer(question: str) -> AgentResult:
     note = ""
     if not chunks:
         summary_mode = False
-        found = pinned(question, skip)
-        note = found.note
-        retrieved = [c for c in retrieve(question, exclude=list(skip)) if c["doc_name"] not in found.names()]
+        r = retrieval(question, skip=skip)
+        note = r.found.note
+        selected = r.context(settings.rag_top_k, settings.rag_max_distance)
         # Relevance gate: nothing the question points at and nothing close enough -> refuse WITHOUT the chat model.
-        if not found.chunks and (not retrieved or retrieved[0]["distance"] > settings.rag_max_distance):
-            chunks = retrieved
-            best = f"{chunks[0]['distance']:.2f}" if chunks else "n/a"
+        if selected is None:
+            hits = r.search_hits(settings.rag_top_k)
+            best = f"{hits[0]['distance']:.2f}" if hits else "n/a"
             log.info("Relevance gate refused (best distance %s > %.2f)", best, settings.rag_max_distance)
             return AgentResult(text=NOT_FOUND + (f"\n\n{note}" if note else ""))
-        # Found documents first; search results fill the rest (only close ones next to found documents).
-        chunks = found.chunks + [c for c in retrieved if not found.chunks or c["distance"] <= settings.rag_max_distance]
+        chunks = selected
 
     context = build_context(chunks, settings.rag_max_context_chars)
     messages = [
