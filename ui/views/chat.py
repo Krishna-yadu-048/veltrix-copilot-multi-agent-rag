@@ -111,7 +111,8 @@ def render_turn(turn: dict) -> None:
         st.success(a, icon=":material/task_alt:")
     if turn.get("plan"):
         t = (turn.get("timings") or {}).get("total")
-        st.caption(f":material/hub: {' → '.join(turn['plan'])}" + (f" · {t:.1f}s" if t else ""))
+        st.caption(f":material/hub: {' → '.join(turn['plan'])}" + (f" · {t:.1f}s" if t else "")
+                   + (f" · {turn['model']}" if turn.get("model") else ""))
 
 
 # ------------------------------------------------------------------ page parts
