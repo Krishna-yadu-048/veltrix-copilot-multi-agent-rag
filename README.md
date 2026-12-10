@@ -159,13 +159,32 @@ Old versions of a document are kept but stay out of the way. Right now the only 
 travel policy. It's only used if you specifically ask about it (*"what did the previous travel policy
 say?"*).
 
-If you want to see how well search is doing, there's a set of 488 test questions in `evals/`:
+### Measuring search
+
+`evals/veltrix_qa.jsonl` has 488 questions, each with the documents that answer it. The retrieval eval runs the
+exact search the app uses (code lookups, vector search and the relevance gate) on every question and scores it.
+**The latest numbers are in [evals/RESULTS.md](evals/RESULTS.md).**
 
 ```powershell
-uv run scripts/eval_retrieval.py                       # how often the right document is found
-uv run scripts/eval_retrieval.py --k 8                 # same, giving the model more passages
-uv run scripts/eval_retrieval.py --limit 50 --answers  # also checks the answers (slow)
+uv run scripts/eval_retrieval.py --config-name baseline   # all questions; needs Postgres and Ollama running
+uv run scripts/eval_report.py                             # rebuilds evals/RESULTS.md from evals/results/
+uv run scripts/eval_retrieval.py --limit 50 --no-save     # quick check, nothing saved
 ```
+
+What it reports, overall and per question type (single-hop, multi-hop, aggregation):
+
+| Metric | Meaning |
+|---|---|
+| Hit@k | a source document is in the top k |
+| Recall@k | share of the question's source documents in the top k (some questions have 2 to 5) |
+| MRR | 1 / rank of the first source document, averaged (1.0 = always first) |
+| nDCG@k | rank-aware: sources near the top count more (1.0 = perfect order) |
+| Context hit | a source is among the passages the model actually gets |
+| Wrongly refused | answerable questions the relevance gate turned away |
+| p95 latency | retrieval time per question, including the query embedding |
+
+Each run is saved as JSON in `evals/results/` with the settings and the commit it ran on, so every number can be
+traced back and compared after a change.
 
 ---
 
@@ -295,8 +314,8 @@ veltrix_copilot/
 mcp_servers/     the three tool servers (travel, email, calendar)
 ui/              the Streamlit app: app.py, one file per page in views/, shared bits in components/
 data/docs/       the 650 Veltrix documents
-evals/           the 488 test questions
-scripts/         dev.py (starts everything), google_auth.py, eval_retrieval.py
+evals/           the 488 test questions, the metrics code, saved results and RESULTS.md
+scripts/         dev.py (starts everything), google_auth.py, eval_retrieval.py, eval_report.py
 images/          images used in this README
 tests/           run them with: uv run pytest
 ```
@@ -308,7 +327,7 @@ The tests don't need Ollama, the internet or Google, so they run anywhere in a c
 
 - [x] **Fresh clones run out of the box:** the document corpus is in the repo, plus lint and tests on GitHub Actions
 - [x] **Switchable LLM providers:** Ollama (default), OpenAI or Groq, chosen in `.env` or from the Status page
-- [ ] **Retrieval metrics:** Recall@k, MRR and nDCG@k on the 488-question eval set, with a recorded baseline
+- [x] **Retrieval metrics:** Recall@k, MRR and nDCG@k on the 488-question eval set, with a recorded baseline
 - [ ] **Hybrid search and reranking:** keyword + vector search fused with RRF, reranked by `bge-reranker-v2-m3`, with an ablation table
 - [ ] **Answer quality with an LLM judge:** correctness, faithfulness and refusal accuracy, checked against hand-labelled answers
 ---

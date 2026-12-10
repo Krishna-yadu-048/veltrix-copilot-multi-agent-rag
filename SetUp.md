@@ -89,9 +89,9 @@ enough for some questions, so `veltrix_copilot/knowledge/lookup.py` finds these 
 (`evals/CORPUS_README.md` describes the corpus):
 
 ```
-uv run scripts/eval_retrieval.py                       # top-k hit-rate over all questions
-uv run scripts/eval_retrieval.py --k 8                 # with more passages
-uv run scripts/eval_retrieval.py --limit 50 --answers  # also generate answers and check them (slow)
+uv run scripts/eval_retrieval.py --config-name baseline   # Hit@k, Recall@k, MRR, nDCG@k per question type
+uv run scripts/eval_report.py                             # rebuild evals/RESULTS.md from evals/results/
+uv run scripts/eval_retrieval.py --limit 50 --no-save     # quick check, nothing saved
 ```
 
 ## The travel policy in the trip planner
@@ -158,9 +158,9 @@ veltrix_copilot/
 mcp_servers/     the tool servers, the SerpAPI and Google clients, data/cities.json
 ui/              app.py (entry point), views/ (one file per page), components/ (API client, nav, prefs), assets/
 data/docs/       the Veltrix documents
-evals/           the 488-question set and the corpus notes
+evals/           the 488-question set, corpus notes, metrics code, saved results and RESULTS.md
 pyproject.toml   dependencies (uv); uv.lock pins every version; .python-version picks Python 3.12
-scripts/         dev.py (start everything), google_auth.py, eval_retrieval.py
+scripts/         dev.py (start everything), google_auth.py, eval_retrieval.py, eval_report.py
 tests/           offline checks: uv run pytest
 ```
 
